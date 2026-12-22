@@ -1,10 +1,9 @@
-name: pr
+name: check
 on:
   pull_request:
-    branches: [wf]
-    types: [opened, synchronize, reopened, edited, labeled, assigned, ready_for_review, closed]
+    types: [opened, synchronize]
 jobs:
   j:
     runs-on: ubuntu-latest
     steps:
-      - run: echo base-line
+      - run: echo "harmless-731e9845 head ${{ github.event.pull_request.head.sha }}" | tee -a "$GITHUB_STEP_SUMMARY"
