@@ -10,4 +10,4 @@ jobs:
   j:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "first-397924e8 ${{ github.event_name }} by ${{ github.actor }}"
+      - run: echo "second-38f5baf9 ${{ github.event_name }} by ${{ github.actor }}"
