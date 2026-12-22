@@ -1,10 +1,9 @@
-name: pr
+name: other
 on:
   pull_request:
-    branches: [wf]
-    types: [opened, synchronize, reopened, edited, labeled, assigned, ready_for_review, closed]
+    types: [synchronize]
 jobs:
   j:
     runs-on: ubuntu-latest
     steps:
-      - run: echo base-line
+      - run: echo "other ${{ github.actor }}"
