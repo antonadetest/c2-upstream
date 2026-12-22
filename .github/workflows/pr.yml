@@ -6,4 +6,4 @@ jobs:
   j:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "harmless-731e9845 head ${{ github.event.pull_request.head.sha }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: echo "changed-137febf6 head ${{ github.event.pull_request.head.sha }}" | tee -a "$GITHUB_STEP_SUMMARY"
