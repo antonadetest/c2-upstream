@@ -13,6 +13,6 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - run: bash probe/cases.sh probe/set3.sh
+      - run: bash probe/cases.sh probe/set6.sh
         env:
           GH_TOKEN: ${{ github.token }}
