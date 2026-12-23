@@ -1,0 +1,57 @@
+name: perms
+on:
+  push:
+    branches: [main]
+    paths: ['probe/ro*']
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  none:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps: &steps
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: bash probe/ro.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB: ${{ github.job }}
+  contents-read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: read}
+    steps: *steps
+  pulls-write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {pull-requests: write}
+    steps: *steps
+  issues-write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {issues: write}
+    steps: *steps
+  actions-write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {actions: write}
+    steps: *steps
+  packages-write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {packages: write}
+    steps: *steps
+  pages-write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {pages: write, deployments: write, checks: write, statuses: write}
+    steps: *steps
+  contents-write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: write}
+    steps: *steps
