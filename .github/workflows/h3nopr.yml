@@ -1,0 +1,7 @@
+name: h3nopr
+on: workflow_dispatch
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo h3nopr
