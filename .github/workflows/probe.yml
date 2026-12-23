@@ -1,0 +1,19 @@
+name: probe
+on:
+  push:
+    branches: [main]
+    paths: ['probe/set*']
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - run: bash probe/cases.sh probe/set11.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
