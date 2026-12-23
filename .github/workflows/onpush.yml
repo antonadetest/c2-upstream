@@ -1,0 +1,8 @@
+name: onpush
+on: push
+permissions: {}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::notice::onpush ran, actor $GITHUB_ACTOR"
